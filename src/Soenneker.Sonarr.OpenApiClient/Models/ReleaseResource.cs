@@ -137,6 +137,8 @@ namespace Soenneker.Sonarr.OpenApiClient.Models
             else if (parseNode.GetChildNode("temporarilyRejected") is { } nullNodeTemporarilyRejected && nullNodeTemporarilyRejected.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TemporarilyRejected = null;
             if (parseNode.GetChildNode("title") is null) { _explicitNullValueTitle = default!; _explicitNullProperties?.Remove("title"); }
             else if (parseNode.GetChildNode("title") is { } nullNodeTitle && nullNodeTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Title = null;
+            if (parseNode.GetChildNode("tmdbId") is null) { _explicitNullValueTmdbId = default!; _explicitNullProperties?.Remove("tmdbId"); }
+            else if (parseNode.GetChildNode("tmdbId") is { } nullNodeTmdbId && nullNodeTmdbId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TmdbId = null;
             if (parseNode.GetChildNode("tvdbId") is null) { _explicitNullValueTvdbId = default!; _explicitNullProperties?.Remove("tvdbId"); }
             else if (parseNode.GetChildNode("tvdbId") is { } nullNodeTvdbId && nullNodeTvdbId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TvdbId = null;
             if (parseNode.GetChildNode("tvRageId") is null) { _explicitNullValueTvRageId = default!; _explicitNullProperties?.Remove("tvRageId"); }
@@ -512,6 +514,9 @@ namespace Soenneker.Sonarr.OpenApiClient.Models
         public string Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
         private string _explicitNullValueTitle = default!;
 #endif
+        /// <summary>The tmdbId property</summary>
+        public int? TmdbId { get => _explicitNullValueTmdbId; set { _explicitNullValueTmdbId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tmdbId"); else _explicitNullProperties?.Remove("tmdbId"); } }
+        private int? _explicitNullValueTmdbId = default!;
         /// <summary>The tvdbId property</summary>
         public int? TvdbId { get => _explicitNullValueTvdbId; set { _explicitNullValueTvdbId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tvdbId"); else _explicitNullProperties?.Remove("tvdbId"); } }
         private int? _explicitNullValueTvdbId = default!;
@@ -534,7 +539,7 @@ namespace Soenneker.Sonarr.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(62)
+            return new Dictionary<string, Action<IParseNode>>(63)
             {
                 { "absoluteEpisodeNumbers", n => { AbsoluteEpisodeNumbers = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "age", n => { Age = n.GetIntValue(); } },
@@ -596,6 +601,7 @@ namespace Soenneker.Sonarr.OpenApiClient.Models
                 { "subGroup", n => { SubGroup = n.GetStringValue(); } },
                 { "temporarilyRejected", n => { TemporarilyRejected = n.GetBoolValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
+                { "tmdbId", n => { TmdbId = n.GetIntValue(); } },
                 { "tvRageId", n => { TvRageId = n.GetIntValue(); } },
                 { "tvdbId", n => { TvdbId = n.GetIntValue(); } },
             };
@@ -667,6 +673,7 @@ namespace Soenneker.Sonarr.OpenApiClient.Models
             writer.WriteStringValue("subGroup", SubGroup);
             writer.WriteBoolValue("temporarilyRejected", TemporarilyRejected);
             writer.WriteStringValue("title", Title);
+            writer.WriteIntValue("tmdbId", TmdbId);
             writer.WriteIntValue("tvdbId", TvdbId);
             writer.WriteIntValue("tvRageId", TvRageId);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
