@@ -61,6 +61,8 @@ namespace Soenneker.Sonarr.OpenApiClient.Models
             else if (parseNode.GetChildNode("oidcClientId") is { } nullNodeOidcClientId && nullNodeOidcClientId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OidcClientId = null;
             if (parseNode.GetChildNode("oidcClientSecret") is null) { _explicitNullValueOidcClientSecret = default!; _explicitNullProperties?.Remove("oidcClientSecret"); }
             else if (parseNode.GetChildNode("oidcClientSecret") is { } nullNodeOidcClientSecret && nullNodeOidcClientSecret.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OidcClientSecret = null;
+            if (parseNode.GetChildNode("oidcProviderName") is null) { _explicitNullValueOidcProviderName = default!; _explicitNullProperties?.Remove("oidcProviderName"); }
+            else if (parseNode.GetChildNode("oidcProviderName") is { } nullNodeOidcProviderName && nullNodeOidcProviderName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OidcProviderName = null;
             if (parseNode.GetChildNode("oidcScopes") is null) { _explicitNullValueOidcScopes = default!; _explicitNullProperties?.Remove("oidcScopes"); }
             else if (parseNode.GetChildNode("oidcScopes") is { } nullNodeOidcScopes && nullNodeOidcScopes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OidcScopes = null;
             if (parseNode.GetChildNode("oidcUserIdentifier") is null) { _explicitNullValueOidcUserIdentifier = default!; _explicitNullProperties?.Remove("oidcUserIdentifier"); }
@@ -261,6 +263,16 @@ namespace Soenneker.Sonarr.OpenApiClient.Models
         public string OidcClientSecret { get => _explicitNullValueOidcClientSecret; set { _explicitNullValueOidcClientSecret = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oidcClientSecret"); else _explicitNullProperties?.Remove("oidcClientSecret"); } }
         private string _explicitNullValueOidcClientSecret = default!;
 #endif
+        /// <summary>The oidcProviderName property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OidcProviderName { get => _explicitNullValueOidcProviderName; set { _explicitNullValueOidcProviderName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oidcProviderName"); else _explicitNullProperties?.Remove("oidcProviderName"); } }
+        private string? _explicitNullValueOidcProviderName = default!;
+#nullable restore
+#else
+        public string OidcProviderName { get => _explicitNullValueOidcProviderName; set { _explicitNullValueOidcProviderName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oidcProviderName"); else _explicitNullProperties?.Remove("oidcProviderName"); } }
+        private string _explicitNullValueOidcProviderName = default!;
+#endif
         /// <summary>The oidcScopes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -454,7 +466,7 @@ namespace Soenneker.Sonarr.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(46)
+            return new Dictionary<string, Action<IParseNode>>(47)
             {
                 { "allowedHosts", n => { AllowedHosts = n.GetStringValue(); } },
                 { "analyticsEnabled", n => { AnalyticsEnabled = n.GetBoolValue(); } },
@@ -478,6 +490,7 @@ namespace Soenneker.Sonarr.OpenApiClient.Models
                 { "oidcAuthority", n => { OidcAuthority = n.GetStringValue(); } },
                 { "oidcClientId", n => { OidcClientId = n.GetStringValue(); } },
                 { "oidcClientSecret", n => { OidcClientSecret = n.GetStringValue(); } },
+                { "oidcProviderName", n => { OidcProviderName = n.GetStringValue(); } },
                 { "oidcScopes", n => { OidcScopes = n.GetStringValue(); } },
                 { "oidcUserIdentifier", n => { OidcUserIdentifier = n.GetStringValue(); } },
                 { "password", n => { Password = n.GetStringValue(); } },
@@ -533,6 +546,7 @@ namespace Soenneker.Sonarr.OpenApiClient.Models
             writer.WriteStringValue("oidcAuthority", OidcAuthority);
             writer.WriteStringValue("oidcClientId", OidcClientId);
             writer.WriteStringValue("oidcClientSecret", OidcClientSecret);
+            writer.WriteStringValue("oidcProviderName", OidcProviderName);
             writer.WriteStringValue("oidcScopes", OidcScopes);
             writer.WriteStringValue("oidcUserIdentifier", OidcUserIdentifier);
             writer.WriteStringValue("password", Password);
